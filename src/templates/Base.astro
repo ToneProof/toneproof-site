@@ -1,0 +1,59 @@
+---
+const { title, hero_cta_primary, hero_cta_secondary, problem, solution } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      body { font-family: Arial, sans-serif; }
+      .hero { background: linear-gradient(to right, #0f2027, #203a43, #2c5364); color: white; padding: 80px 20px; text-align: center; }
+      .section { padding: 40px 20px; }
+      footer { background: #111; color: #aaa; padding: 20px; text-align: center; margin-top: 40px; }
+      a { text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <h1 class="display-5 fw-bold">ToneProof™</h1>
+      <p class="lead">Authenticating Wood. Protecting Music.</p>
+      {hero_cta_primary && <a href="/#waitlist" class="btn btn-warning btn-lg m-2">{hero_cta_primary}</a>}
+      {hero_cta_secondary && <a href="/#demo" class="btn btn-outline-light btn-lg m-2">{hero_cta_secondary}</a>}
+    </section>
+
+    <main class="container">
+      {problem && <section class="section text-center"><h2>The Problem</h2><p>{problem}</p></section>}
+      {solution && <section class="section text-center"><h2>The Solution</h2><p>{solution}</p></section>}
+      <section class="section"><slot /></section>
+    </main>
+
+    <section class="section bg-light" id="waitlist">
+      <div class="container text-center">
+        <h2>Join the Waitlist</h2>
+        <p>Be the first to know when we launch.</p>
+        <form class="row justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <input type="email" class="form-control mb-2" placeholder="Enter your email" />
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-warning w-100">Join</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section text-center" id="demo">
+      <div class="container">
+        <h2>Try ToneProof</h2>
+        <p>Prototype demo coming soon.</p>
+        <a href="#" class="btn btn-outline-primary">Check Back Later</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 ToneProof, LLC | <a href="/privacy">Privacy Policy</a> | <a href="/investors">Investors</a>
+    </footer>
+  </body>
+</html>

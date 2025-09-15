@@ -1,0 +1,38 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USER/toneproof-astro-decap
+  branch: main
+  base_url: https://YOUR-OAUTH-DOMAIN
+  auth_endpoint: /auth
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "src/pages/index.md"
+        label: "Home"
+        name: "home"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Hero Primary CTA", name: "hero_cta_primary", widget: "string", required: false }
+          - { label: "Hero Secondary CTA", name: "hero_cta_secondary", widget: "string", required: false }
+          - { label: "Problem", name: "problem", widget: "text", required: false }
+          - { label: "Solution", name: "solution", widget: "text", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+      - file: "src/pages/investors.md"
+        label: "Investors"
+        name: "investors"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+      - file: "src/pages/privacy.md"
+        label: "Privacy Policy"
+        name: "privacy"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
